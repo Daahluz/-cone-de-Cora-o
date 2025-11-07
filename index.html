@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ícone de Coração Interativo e Moderno</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            flex-direction: column;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .heart-container {
+            width: 150px;
+            height: 135px;
+            cursor: pointer; /* Indica que é clicável */
+            transition: transform 0.2s ease;
+        }
+
+        /* ------------------------------------- */
+        /* Estilos do Coração (Melhoria Visual) */
+        /* ------------------------------------- */
+
+        .heart {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-45deg);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        /* Cores Padrão (Não Curtido) */
+        .heart.unliked,
+        .heart.unliked::before,
+        .heart.unliked::after {
+            /* Gradiente de cinza para um visual não preenchido/neutro */
+            background-color: #bdbdbd; 
+        }
+
+        /* Cor de Ativo (Curtido) */
+        .heart.liked {
+            /* Gradiente de vermelho para efeito 3D */
+            background: linear-gradient(135deg, #ff4b6b 0%, #d81b60 100%);
+        }
+
+        .heart.liked::before,
+        .heart.liked::after {
+             background: linear-gradient(135deg, #ff4b6b 0%, #d81b60 100%);
+        }
+
+        /* Sombra interna para dar profundidade (aplicada apenas quando curtido) */
+        .heart.liked {
+            box-shadow: 
+                0 10px 20px rgba(0, 0, 0, 0.2),
+                inset 0 0 15px rgba(255, 255, 255, 0.3); /* Sombra interna branca/clara */
+        }
+
+
+        /* Posicionamento (mantido igual ao anterior) */
+        .heart { border-radius: 20% 0 20% 0; }
+        .heart::before { top: -50%; left: 0; }
+        .heart::after { left: 50%; top: 0; }
+        
+        /* Efeito de clique */
+        .heart-container:active {
+            transform: scale(0.9);
+        }
+
+        p {
+            margin-top: 50px;
+            color: #666;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Clique no Coração para Curtir!</h1>
+
+    <div class="heart-container" id="heartContainer">
+        <div class="heart unliked" id="heartIcon"></div>
+    </div>
+
+    <p id="statusText">Aguardando seu clique...</p>
+
+    <script>
+        const heartContainer = document.getElementById('heartContainer');
+        const heartIcon = document.getElementById('heartIcon');
+        const statusText = document.getElementById('statusText');
+        
+        // Define o estado inicial como false (não curtido)
+        let isLiked = false;
+
+        function toggleLike() {
+            isLiked = !isLiked; // Inverte o estado
+            
+            if (isLiked) {
+                // Se estiver curtido, remove a classe 'unliked' e adiciona 'liked'
+                heartIcon.classList.remove('unliked');
+                heartIcon.classList.add('liked');
+                statusText.textContent = "Você Curtiu! ❤️";
+            } else {
+                // Se não estiver curtido, remove 'liked' e adiciona 'unliked'
+                heartIcon.classList.remove('liked');
+                heartIcon.classList.add('unliked');
+                statusText.textContent = "Aguardando seu clique...";
+            }
+        }
+
+        // Adiciona a função de clique ao container do coração
+        heartContainer.addEventListener('click', toggleLike);
+    </script>
+</body>
+</html>
